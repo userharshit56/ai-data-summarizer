@@ -1,0 +1,9 @@
+date,product_id,product_name,category,units_sold,unit_price,revenue,region
+2026-10-01,SKU-101,Wireless Earbuds Pro,Electronics,42,2499,104958,North
+2026-10-02,SKU-102,Ergonomic Laptop Stand,Accessories,28,1299,36372,West
+2026-10-03,SKU-103,Mechanical Keyboard TKL,Electronics,19,4599,87381,South
+2026-10-04,SKU-104,USB-C 7-in-1 Hub,Accessories,55,1799,98945,East
+2026-10-05,SKU-105,27-inch IPS Monitor,Electronics,11,16499,181489,North
+2026-10-06,SKU-106,Insulated Steel Flask,Lifestyle,64,799,51136,West
+2026-10-07,SKU-107,Noise Cancelling Headphones,Electronics,15,6999,104985,South
+2026-10-08,SKU-108,Desk Mat XXL,Accessories,47,699,32853,North
