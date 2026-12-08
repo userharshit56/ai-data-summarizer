@@ -16,7 +16,7 @@ with st.sidebar:
         api_key = os.environ.get("GEMINI_API_KEY", "")
     
     st.markdown("---")
-    selected_model = st.selectbox("Model", ["gemini-2.5-flash", "gemini-2.5-pro"])
+    selected_model = st.selectbox("Model", ["gemini-3.5-flash-lite", "gemini-3.5-flash"])
 
 tab1, tab2 = st.tabs(["📝 Text Summarization", "📊 CSV Analytics"])
 
