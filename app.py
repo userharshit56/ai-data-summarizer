@@ -53,22 +53,45 @@ with tab1:
 # --- TAB 2: CSV ANALYTICS ---
 with tab2:
     st.subheader("CSV Profiler & Insights")
-    uploaded_file = st.file_uploader("Upload CSV file", type=["csv"])
 
+    if "csv_df" not in st.session_state:
+        st.session_state["csv_df"] = None
+        st.session_state["csv_name"] = None
+
+    st.markdown("**Quick Demo Datasets:**")
+    btn_col1, btn_col2 = st.columns(2)
+    with btn_col1:
+        if st.button("🛒 Load E-Commerce Sales Sample", use_container_width=True):
+            st.session_state["csv_df"] = pd.read_csv("sample_data/ecommerce_sales_q4.csv")
+            st.session_state["csv_name"] = "ecommerce_sales_q4.csv"
+    with btn_col2:
+        if st.button("🏷️ Load Competitor Pricing Sample", use_container_width=True):
+            st.session_state["csv_df"] = pd.read_csv("sample_data/competitor_pricing.csv")
+            st.session_state["csv_name"] = "competitor_pricing.csv"
+
+    uploaded_file = st.file_uploader("Or upload your own CSV file", type=["csv"])
     if uploaded_file is not None:
-        df = pd.read_csv(uploaded_file)
+        st.session_state["csv_df"] = pd.read_csv(uploaded_file)
+        st.session_state["csv_name"] = uploaded_file.name
+
+    df = st.session_state["csv_df"]
+    if df is not None:
+        st.caption(f"Active Dataset: **{st.session_state['csv_name']}**")
         st.write("#### Data Preview", df.head())
         
         col1, col2 = st.columns(2)
         col1.metric("Total Rows", df.shape[0])
         col2.metric("Total Columns", df.shape[1])
 
-        if st.button("Analyze CSV with AI"):
+        if st.button("Analyze CSV with AI", type="primary"):
             client = get_gemini_client(api_key)
             if client:
                 with st.spinner("Analyzing data trends..."):
-                    sample_data = df.head(10).to_string()
-                    prompt = f"Analyze this dataset sample and summarize key trends and structural insights:\n\n{sample_data}"
+                    sample_data = df.head(15).to_string()
+                    prompt = (
+                        f"Analyze this dataset ({st.session_state['csv_name']}) and summarize "
+                        f"key revenue/pricing trends, anomalies, and actionable recommendations:\n\n{sample_data}"
+                    )
                     try:
                         response = client.models.generate_content(
                             model=selected_model,
